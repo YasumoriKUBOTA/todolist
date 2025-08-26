@@ -1,0 +1,24 @@
+description: Todo取得
+operationId: getTodo
+tags:
+  - todos
+parameters:
+  - name: id
+    in: path
+    required: true
+    description: Todo ID
+    schema:
+      type: integer
+responses:
+  "200":
+    description: Todo取得
+    content:
+      application/json:
+        schema:
+          $ref: "../components/schemas/todos.yml#/Todo"
+  default:
+    description: エラー
+    content:
+      application/json:
+        schema:
+          $ref: "../components/schemas/errors.yml#/Errors"

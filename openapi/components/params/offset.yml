@@ -1,0 +1,7 @@
+Offset:
+  name: offset 
+  in: query
+  description: オフセット
+  schema:
+    type: integer
+    minimum: 0

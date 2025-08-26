@@ -1,0 +1,20 @@
+description: Todo一覧取得
+operationId: listTodos
+tags:
+  - todos
+parameters:
+  - $ref: "../components/params/limit.yml#/Limit"
+  - $ref: "../components/params/offset.yml#/Offset"
+responses:
+  "200":
+    description: Todo一覧取得
+    content:
+      application/json:
+        schema:
+          $ref: "../components/schemas/todos.yml#/Todos"
+  default:
+    description: エラー
+    content:
+      application/json:
+        schema:
+          $ref: "../components/schemas/errors.yml#/Errors"

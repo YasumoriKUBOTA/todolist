@@ -1,0 +1,264 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: Todo API
+  description: Todo API
+servers:
+  - url: http://localhost:8080
+    description: develop
+tags:
+  - name: todos
+paths:
+  /todos:
+    get:
+      description: Todo一覧取得
+      operationId: listTodos
+      tags:
+        - todos
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Offset'
+      responses:
+        '200':
+          description: Todo一覧取得
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todos'
+        default:
+          description: エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+    post:
+      description: Todo登録
+      operationId: createTodo
+      tags:
+        - todos
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTodo'
+      responses:
+        '200':
+          description: Todo登録結果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        default:
+          description: エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+  /todos/{id}:
+    get:
+      description: Todo取得
+      operationId: getTodo
+      tags:
+        - todos
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Todo ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Todo取得
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        default:
+          description: エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+    put:
+      description: Todo更新
+      operationId: updateTodo
+      tags:
+        - todos
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Todo ID
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTodo'
+      responses:
+        '200':
+          description: Todo更新結果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        default:
+          description: エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+    delete:
+      description: Todo取得
+      operationId: deleteTodo
+      tags:
+        - todos
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Todo ID
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: No Content
+        default:
+          description: エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+components:
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      description: 取得件数
+      schema:
+        type: integer
+        minimum: 0
+    Offset:
+      name: offset
+      in: query
+      description: オフセット
+      schema:
+        type: integer
+        minimum: 0
+  schemas:
+    Error:
+      type: object
+      required:
+        - key
+        - code
+      properties:
+        key:
+          type: string
+        code:
+          type: string
+          enum:
+            - INVALID_FORMAT
+            - REQUIRED
+            - NOT_FOUND
+            - INTERNAL
+        reson:
+          type: string
+    Errors:
+      type: object
+      required:
+        - errors
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/Error'
+    Todo:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - start_at
+        - end_at
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: integer
+          description: ID
+        title:
+          type: string
+          maxLength: 100
+          description: タイトル
+        description:
+          type: string
+          description: 説明文
+        start_at:
+          type: string
+          description: 開始日時
+          format: date-time
+        end_at:
+          type: string
+          description: 終了日時
+          format: date-time
+        created_at:
+          type: string
+          description: 登録日時
+          format: date-time
+        updated_at:
+          type: string
+          description: 更新日時
+          format: date-time
+    Todos:
+      type: object
+      required:
+        - todos
+        - count
+      properties:
+        todos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Todo'
+        count:
+          type: integer
+          description: 全件数
+    CreateTodo:
+      type: object
+      required:
+        - title
+        - description
+        - start_at
+        - end_at
+        - created_at
+        - updated_at
+      properties:
+        title:
+          type: string
+          maxLength: 100
+          description: タイトル
+        description:
+          type: string
+          description: 説明文
+        start_at:
+          type: string
+          description: 開始日時
+          format: date-time
+        end_at:
+          type: string
+          description: 終了日時
+          format: date-time
+    UpdateTodo:
+      allOf:
+        - $ref: '#/components/schemas/CreateTodo'
+        - type: object
+          required:
+            - updated_at
+          properties:
+            updated_at:
+              type: string
+              description: 更新日時
+              format: date-time

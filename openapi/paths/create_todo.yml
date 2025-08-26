@@ -1,0 +1,23 @@
+description: Todo登録
+operationId: createTodo
+tags:
+  - todos
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: "../components/schemas/todos.yml#/CreateTodo"
+responses:
+  "200":
+    description: Todo登録結果
+    content:
+      application/json:
+        schema:
+          $ref: "../components/schemas/todos.yml#/Todo"
+  default:
+    description: エラー
+    content:
+      application/json:
+        schema:
+          $ref: "../components/schemas/errors.yml#/Errors"

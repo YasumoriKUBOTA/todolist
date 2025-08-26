@@ -1,0 +1,23 @@
+openapi: "3.0.0"
+info:
+  version: 1.0.0
+  title: Todo API
+  description: Todo API
+servers:
+  - url: 'http://localhost:8080'
+    description: develop
+tags:
+  - name: todos
+paths:
+  /todos:
+    get:
+      $ref: paths/list_todos.yml
+    post:
+      $ref: paths/create_todo.yml
+  /todos/{id}:
+    get:
+      $ref: paths/get_todo.yml
+    put:
+      $ref: paths/update_todo.yml
+    delete:
+      $ref: paths/delete_todo.yml

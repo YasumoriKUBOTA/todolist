@@ -1,0 +1,18 @@
+cargo-features = ["edition2024"]
+[package]
+name = "todolist"
+version = "1.0.0"
+description = "Todo List"
+edition = "2021"
+
+[dependencies]
+axum = "0.8.4"
+tokio = "1.47.1"
+openapi = {path = "../openapi_gen"}
+serde = "1.0.219"
+validator = "0.20.0"
+chrono = "0.4.41"
+axum-extra = "0.10.1"
+async-trait = "0.1.89"
+diesel = { version = "2.2.12", features = ["mysql", "chrono"]}
+dotenv = "0.15.0"

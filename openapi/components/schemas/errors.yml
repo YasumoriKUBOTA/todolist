@@ -1,0 +1,27 @@
+Error:
+  type: object
+  required:
+    - key
+    - code
+  properties:
+    key:
+      type: string
+    code:
+      type: string
+      enum:
+      - INVALID_FORMAT
+      - REQUIRED
+      - NOT_FOUND
+      - INTERNAL
+    reson:
+      type: string
+
+Errors:
+  type: object
+  required:
+    - errors
+  properties:
+    errors:
+      type: array
+      items:
+        $ref: "#/Error"

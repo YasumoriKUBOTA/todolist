@@ -1,0 +1,30 @@
+description: Todo更新
+operationId: updateTodo
+tags:
+  - todos
+parameters:
+  - name: id
+    in: path
+    required: true
+    description: Todo ID
+    schema:
+      type: integer
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: "../components/schemas/todos.yml#/UpdateTodo"
+responses:
+  "200":
+    description: Todo更新結果
+    content:
+      application/json:
+        schema:
+          $ref: "../components/schemas/todos.yml#/Todo"
+  default:
+    description: エラー
+    content:
+      application/json:
+        schema:
+          $ref: "../components/schemas/errors.yml#/Errors"

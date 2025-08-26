@@ -1,0 +1,87 @@
+CreateTodo:
+  type: object
+  required:
+    - title
+    - description
+    - start_at
+    - end_at
+  properties:
+    title:
+      type: string
+      maxLength: 100
+      description: タイトル
+    description:
+      type: string
+      description: 説明文
+    start_at:
+      type: string
+      description: 開始日時
+      format: date-time
+    end_at:
+      type: string
+      description: 終了日時
+      format: date-time
+
+UpdateTodo:
+  allOf:
+    - $ref: "#/CreateTodo"
+    - type: object
+      required:
+        - updated_at
+      properties:
+        updated_at:
+          type: string
+          description: 更新日時
+          format: date-time
+
+Todo:
+  type: object
+  required:
+    - id
+    - title
+    - description
+    - start_at
+    - end_at
+    - created_at
+    - updated_at
+  properties:
+    id:
+      type: integer
+      description: ID
+    title:
+      type: string
+      maxLength: 100
+      description: タイトル
+    description:
+      type: string
+      description: 説明文
+    start_at:
+      type: string
+      description: 開始日時
+      format: date-time
+    end_at:
+      type: string
+      description: 終了日時
+      format: date-time
+    created_at:
+      type: string
+      description: 登録日時
+      format: date-time
+    updated_at:
+      type: string
+      description: 更新日時
+      format: date-time
+
+Todos:
+  type: object
+  required:
+    - todos
+    - count
+  properties:
+    todos:
+      type: array
+      items:
+        $ref: "#/Todo"
+    count:
+      type: integer
+      description: 全件数
