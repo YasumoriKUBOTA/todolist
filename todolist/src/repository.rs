@@ -1,3 +1,4 @@
+use chrono::Utc;
 use diesel::{ExpressionMethods, MysqlConnection, QueryDsl, RunQueryDsl};
 
 use crate::domains;
@@ -18,7 +19,17 @@ pub fn insert(conn: &mut MysqlConnection, domain: domains::Todo) -> domains::Tod
 }
 
 pub fn update(conn: &mut MysqlConnection, todo_id: i32, domain: domains::Todo) -> domains::Todo {
-    diesel::update(todos.find(todo_id)).set(domain).execute(conn).expect("update error");
+    let org = get(conn, todo_id);
+    let updated = domains::Todo{
+        id: org.id,
+        title: domain.title,
+        description: domain.description,
+        start_at: domain.start_at,
+        end_at: domain.end_at,
+        created_at: org.created_at,
+        updated_at: domain.updated_at,
+    };
+    diesel::update(todos.find(todo_id)).set(&updated).execute(conn).expect("update error");
     return get(conn,todo_id)
 }
 
